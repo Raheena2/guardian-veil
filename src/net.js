@@ -21,8 +21,11 @@ let ready = false;
 let pending;
 export function connect() {
   pending ??= new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('Tunnel timed out. Reload to retry.')), 180000);
-    setupMixTunnel().then(() => { ready = true; resolve(); }, reject).finally(() => clearTimeout(t));
+    const t = setTimeout(() => reject(new Error('Tunnel timed out')), 180000);
+    // A fresh client id per page load, so a failed gateway is not reused.
+    setupMixTunnel({ clientId: `gv-${Date.now().toString(36)}` })
+      .then(() => { ready = true; resolve(); }, reject)
+      .finally(() => clearTimeout(t));
   });
   return pending;
 }

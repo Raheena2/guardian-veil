@@ -12,7 +12,14 @@ async function run(button, task) {
 $('connect').onclick = (e) => run(e.target, async () => {
   $('status').textContent = 'Connecting to mixnet... (1-2 minutes)';
   const start = performance.now();
-  try { await connect(); } catch (err) { $('status').textContent = 'Failed'; throw err; }
+  try {
+    await connect();
+  } catch (err) {
+    $('status').textContent = 'Failed';
+    $('connect').textContent = 'Reload and retry';
+    $('connect').onclick = () => location.reload();
+    throw err;
+  }
   $('status').textContent = 'Mixnet ready';
   $('status').className = 'pill ok';
   log(`Tunnel ready in ${Math.round(performance.now() - start)} ms`);
