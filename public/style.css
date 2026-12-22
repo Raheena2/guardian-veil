@@ -1,0 +1,11 @@
+:root { color-scheme: dark; }
+body { margin: 0; padding: 16px; background: #070b1f; color: #fff; font-family: system-ui, sans-serif; }
+h1 { margin: 0; font-size: 2rem; } h1 span { color: #19e68c; }
+p { color: #b9c0dd; }
+section { background: #0f1433; border: 1px solid #2a2f66; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+h2 { margin-top: 0; font-size: 1.1rem; }
+button { width: 100%; margin-top: 10px; padding: 14px; border: 0; border-radius: 10px; background: #19e68c; color: #04140c; font-weight: 700; font-size: 1rem; }
+button:disabled { opacity: .5; }
+.pill { display: inline-block; padding: 6px 12px; border: 1px solid #7c4dff; border-radius: 20px; }
+.ok { border-color: #19e68c; color: #19e68c; }
+pre { white-space: pre-wrap; word-break: break-word; color: #b9c0dd; }

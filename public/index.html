@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; connect-src 'self' wss: https://validator.nymtech.net https://api.ipify.org; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardian Veil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Guardian <span>Veil</span></h1><p>Check before you sign. Requests travel through the Nym mixnet. This hides network origin, not wallet addresses.</p></header>
+<main>
+<section><div id="status" class="pill">Not connected</div>
+<button id="connect">Connect mixnet</button></section>
+<section><h2>Privacy tests</h2>
+<button id="ip">Compare IP</button>
+<button id="bypass">Test bypass block</button></section>
+<section><h2>Log</h2><pre id="log"></pre></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
